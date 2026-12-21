@@ -1,0 +1,27 @@
+CHILE CON BRANDING · EDICIÓN EDITORIAL
+Abre en VS Code la carpeta que contiene package.json. Usa Node.js 22 o 24.
+En una terminal ejecuta npm install y después npm run dev.
+Abre la dirección local de la terminal. La vista HTML independiente es una copia de revisión y no cambia al editar el proyecto.
+
+ANTES DE PUBLICAR
+En src/privacidad.json escribe en domicilioNotificaciones el domicilio completo y autorizado para recibir notificaciones. Incluye calle, número, colonia, ciudad, municipio o alcaldía, código postal y entidad federativa. Actualiza la fecha y vuelve a compilar. Se utiliza en la agencia, en ¿Qué Plan? y en el aviso integral. Puedes mantener el campo vacío para la revisión privada. No incluyas datos que no quieras publicar.
+Comprueba que las prácticas de conservación, atención de derechos y alojamiento coincidan con tu operación. Revisa los términos y el dominio de src/app/layout.tsx. Los rangos para cotizar son orientativos. Los formularios preparan mensajes en WhatsApp. El visitante decide si los envía.
+
+EDICIÓN
+src/components/Diagnosis.tsx y Services.tsx contienen las trece imágenes de diagnóstico y servicios.
+src/components/Cases.tsx separa proyectos para clientes y marcas propias. Las páginas se registran en src/app/proyectos/[slug]/page.tsx.
+src/components/PageTurn.tsx y src/app/globals.css controlan la animación al entrar en cada caso.
+src/que-plan.html y public/qp contienen la página y los recursos de eventos. La ruta /que-plan incluye el domicilio al compilar.
+src/components/Legal.tsx contiene los textos legales.
+
+RECURSOS
+Logo de Traficargo obtenido del sitio del cliente https://www.traficargo.com.mx/logo.png
+Ventas https://unsplash.com/photos/person-using-laptop-computer-holding-card-Q59HmzK38eQ
+Las fotografías de portada de ¿Qué Plan? conservan sus referencias en los atributos data-source. Las ocho fotografías de la galería proceden de Detalles reales del brochure.
+Otros recursos proceden de los brochures y piezas de las marcas, con composiciones ilustrativas creadas para la web.
+
+Edición Revista
+FirstScroll.tsx inicia una caída de hojas al bajar desde la portada. PageTurn.tsx conserva la transición en los proyectos. La simulación de Traficargo está en public/trafi-dispositivos.jpg. Las fotografías de nuestras marcas se muestran en Cases.tsx. La preferencia de movimiento reducido desactiva la caída de hojas.
+Campañas creativas conserva la imagen de pasarela https://unsplash.com/photos/woman-in-white-dress-wearing-sunglasses-p-gGii_xGK8
+Identidad, Visibilidad, Desarrollo web e IA y automatización usan imágenes conceptuales generadas para el sitio.
+La galería de Traficargo contiene piezas de LinkedIn, seguro de carga y las dos versiones del sitio.

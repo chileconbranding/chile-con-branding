@@ -1,0 +1,93 @@
+<!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>¿Qué Plan? · Organización de eventos en CDMX</title><meta name="description" content="Planeación, diseño y producción de eventos sociales, corporativos y activaciones de marca en Ciudad de México. Conoce nuestro trabajo y cotiza tu evento.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111;color:white;font:15px Arial,sans-serif}main{min-height:100svh;position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;padding:4vh 6vw 5vh;gap:40px}figure,figure img,figure:after{margin:0;position:absolute;inset:0;width:100%;height:100%;object-fit:cover}figure{z-index:-1;overflow:hidden;background:black}figure img{opacity:0;transition:opacity .6s;filter:grayscale(1);object-position:50% 48%}figure img:first-child{left:auto;width:76%;object-position:center 40%;mask-image:linear-gradient(90deg,transparent,#000 32%)}figure img.show{opacity:1}i{display:inline-block;text-wrap:balance}figure:after{content:'';background:linear-gradient(90deg,#000b,transparent 85%),linear-gradient(#0006,transparent 30%,transparent 65%,#000a)}
+header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:12px}header img{width:clamp(135px,14vw,220px);filter:brightness(0) invert(1)}small,footer,header{font-size:11px;letter-spacing:.15em;text-transform:uppercase}small:before{content:'';display:inline-block;background:#ff601f;width:10px;height:10px;border-radius:50%;margin-right:12px}h1{font:600 6vw/.98 Arial;letter-spacing:-.07em;margin:24px 0 36px}i{font:italic 1.1em/1.05 Georgia,serif;letter-spacing:-.065em}a{display:inline-flex;align-items:center;gap:25px;background:#ff601f;color:#111;text-decoration:none;padding:15px 23px;border-radius:50px;font-weight:bold}b{font-size:21px}button{background:#1115;border:1px solid #fff9;border-radius:50%;color:white;font-size:20px;width:46px;height:46px;cursor:pointer}button:hover,a:hover{background:white;color:black}#pause{font-size:14px}#pause:before{content:"";display:inline-block;border-inline:2px solid;width:4px;height:12px}#pause[aria-label=Reproducir]:before{width:0;height:0;border:6px solid transparent;border-left:10px solid white;margin-left:6px}#count{margin-right:10px}footer{border-top:1px solid #fff6;padding-top:20px}
+@media(max-width:700px){main{padding:26px 6vw;gap:25px}header span,footer>span{display:none}figure img:first-child{width:100%;mask-image:none}figure:after{background:linear-gradient(#0008,transparent 28%,#0005 46%,#000e)}section{margin-top:auto}small{font-size:9px}h1{font-size:10.6vw;line-height:1.02;margin:16px 0 24px}a{font-size:14px;padding:12px 20px}nav{width:100%}#count{margin-right:auto}}
+@media(prefers-reduced-motion:reduce){figure img{transition:none}}
+</style><main id="inicio"><figure><img class="show" alt="" data-source="https://unsplash.com/photos/grayscale-photo-of-people-dancing-9BaKZ5JNh18" src="/qp/cover0.jpg"><img alt="" data-source="https://unsplash.com/photos/champagne-pouring-into-celebration-flutes-xzKtOI1Cnxo" src="/qp/cover1.jpg"><img alt="" data-source="https://unsplash.com/photos/a-vibrant-bouquet-of-sunflowers-roses-and-hydrangeas-H4HlMihSxs4" src="/qp/cover2.jpg"><img alt="" data-source="https://unsplash.com/photos/birthday-cake-with-lit-candles-d8s13D29QiE" src="/qp/cover3.jpg"><img alt="" data-source="https://unsplash.com/photos/a-group-of-people-holding-glasses-with-drinks-in-them--2HXXtL1DCo" src="/qp/cover4.jpg"></figure><header><img src="/qp/logo.png" alt="¿Qué Plan? Organización de eventos"><span>Ciudad de México</span></header><section><small>Eventos sociales y corporativos</small><h1>Tú tienes el motivo.<br><i>Nosotros tenemos el&nbsp;plan.</i></h1><a href="#plan">Planeemos tu evento <b style="transform:rotate(-45deg)">→</b></a></section><footer><span>Una marca de Chile con Branding</span><nav aria-label="Fotografías"><span id="count"></span><button id="prev" aria-label="Anterior">←</button><button id="pause"></button><button id="next" aria-label="Siguiente">→</button></nav></footer></main>
+<script>
+const photos=[...document.querySelectorAll('figure img')],control=document.querySelector('#pause');let n=0,t,play=!matchMedia('(prefers-reduced-motion:reduce)').matches;
+function update(delta=0){clearTimeout(t);n=(n+delta+5)%5;photos.forEach((img,i)=>img.classList.toggle('show',i===n));document.querySelector('#count').textContent='0'+(n+1)+' / 05';control.textContent="";control.setAttribute('aria-label',play?'Pausar':'Reproducir');if(play&&!document.hidden)t=setTimeout(()=>update(1),3000)}
+control.onclick=()=>{play=!play;update()};document.querySelector('#next').onclick=()=>update(1);document.querySelector('#prev').onclick=()=>update(-1);document.onvisibilitychange=()=>update();let x;document.querySelector('main').ontouchstart=e=>x=e.touches[0].clientX;document.querySelector('main').ontouchend=e=>{let d=x-e.changedTouches[0].clientX;if(Math.abs(d)>60)update(Math.sign(d))};update()
+</script><style>
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+.bar,.page,.end{--accent:#ff591c;--space:clamp(22px,6vw,120px);font:16px/1.5 Arial,sans-serif;color:#161616;background:#fff}
+.bar{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;padding:12px var(--space);border-bottom:1px solid #ddd;gap:16px}
+.bar a,.page a.link,.end a{color:inherit;background:none;padding:0;border-radius:0;font-size:14px;font-weight:500}
+.bar a:last-child{color:#b83300;font-weight:bold}.bar img{width:110px;display:block}.bar div{display:flex;gap:3vw}
+.page section{margin:0;padding:clamp(54px,7vw,122px) var(--space)}
+.page h2,.page h3,.page p{margin:0;letter-spacing:-.035em;text-wrap:pretty}
+.page h2{font-size:clamp(42px,5.7vw,112px);line-height:.98;letter-spacing:-.065em}
+.page em{font:italic 1.07em/1 Georgia,serif;letter-spacing:-.055em}
+.page h3{font-size:clamp(21px,2.2vw,45px);line-height:1.1}
+.page p{max-width:51ch;margin:18px 0;letter-spacing:-.014em}
+.page label,.page .tag,.page .meta{font-size:11px;line-height:1.5;letter-spacing:.12em;text-transform:uppercase;font-weight:600}
+.page .tag{display:block;margin-bottom:28px}.tag:before{content:"";display:inline-block;width:8px;height:8px;background:var(--accent);margin-right:10px;border-radius:50%}
+.page .split{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6vw}
+.page .intro p{font-size:clamp(18px,1.55vw,26px);max-width:39ch}
+.page .link,.end a{border-bottom:1px solid;padding-bottom:3px}.page .link:hover,.end a:hover{color:#da4400}
+.prints{position:relative;padding:3% 0 9% 10%}.prints img{display:block;width:83%;aspect-ratio:1.15;object-fit:cover;transform:rotate(3deg)}.prints img+img{position:absolute;width:39%;bottom:0;left:0;aspect-ratio:4/5;border:6px solid white;transform:rotate(-7deg)}
+.page .ink,.end{background:#141414;color:white}.ink em{color:var(--accent)}.ink h2{margin-bottom:44px}
+details{border-top:1px solid #888;padding:20px 0}summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:24px;font-size:clamp(22px,2.75vw,60px);letter-spacing:-.045em;line-height:1.15}
+summary::-webkit-details-marker{display:none}summary:after{content:'+';margin-left:auto;font:normal 28px Arial;color:var(--accent)}details[open] summary:after{content:'−'}summary span{color:#bbb}.page details p{margin-left:42px;max-width:64ch;color:#ddd}
+.page .services{background:#f6f6f4}.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:3vw;margin-top:42px}.cols div{border-top:1px solid;padding-top:20px}.cols p{margin-bottom:0}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:26px 16px;margin-top:38px}.gallery button{border:0;width:100%;height:auto;background:none;color:#111;border-radius:0;font:15px Arial;text-align:left;padding:0}.gallery img{display:block;width:100%;aspect-ratio:1/1.08;object-fit:cover;margin-bottom:12px}.gallery button:hover img{opacity:.88}
+dialog{background:#151515;color:#fff;border:none;max-width:94vw;padding:14px}dialog::backdrop{background:#000d}dialog img{display:block;width:min(86vw,660px);height:65vh;object-fit:contain}dialog div{display:flex;align-items:center;gap:7px;margin-top:10px}dialog button{flex-shrink:0}dialog span{margin-right:auto}
+.page .steps{background:var(--accent);color:#121212}.steps .tag:before{background:black}.steps ol{list-style:none;margin:0;padding:0}.steps li{border-top:1px solid #222;padding:18px 0}.steps li:last-child{padding-bottom:0}.steps li p{margin:6px 0 0}
+.page #plan{align-items:start}.page form{display:grid;grid-template-columns:1fr 1fr;gap:22px}.page label{display:block;min-width:0}input,select,textarea{display:block;width:100%;border:0;border-radius:0;border-bottom:1px solid #aaa;padding:12px 0;background:white;color:#111;font:16px Arial}textarea{resize:vertical}.wide{grid-column:1/-1}.page form button{background:#141414;width:fit-content;height:auto;padding:16px 24px;font:bold 15px Arial;border-radius:40px}.page form button:hover{background:var(--accent);color:#111}.page form p{font-size:13px;margin:0;color:#505050}
+.end{padding:36px var(--space);display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}.end img{width:136px;filter:brightness(0) invert(1)}
+@media(max-width:760px){.bar div a:first-child{display:none}.bar a{font-size:12px}.bar img{width:82px}.bar{gap:8px}.bar div{gap:14px}.page .split,.cols{grid-template-columns:1fr;gap:30px}.gallery{grid-template-columns:1fr 1fr;gap:20px 10px}.gallery button{font-size:13px}.page form{gap:20px 12px}.page details p{margin-left:0}.page .ink h2{margin-bottom:30px}.page .tag{margin-bottom:20px}.end{flex-direction:column;align-items:flex-start}.page form label{font-size:10px}dialog span{font-size:12px}dialog button{width:37px;height:37px}}
+@media(max-width:390px){.page form{grid-template-columns:1fr}.bar img{width:68px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<div class="bar"><a href="#inicio"><img src="/qp/logo.png" alt="¿Qué Plan? Inicio"></a><div><a href="#estudio">Estudio</a><a href="#servicios">Servicios</a><a href="#eventos">Galería</a></div><a href="#plan">Cotizar ↘</a></div>
+<div class="page">
+<section id="estudio" class="split intro"><div><span class="tag">Quiénes somos</span><h2>Celebrar<br><em>es un arte.</em></h2><p>Somos ¿Qué Plan?, el estudio de eventos de Chile con Branding en Ciudad de México.</p><p>Nos encargamos de lo que ves al entrar y de lo que pasa detrás. Desde elegir las flores y diseñar la invitación hasta coordinar a qué hora entra el pastel.</p><a class="link" href="/QuePlan.pdf" download="QuePlan.pdf">Descargar brochure ↓</a></div>
+<div class="prints"><img src="/qp/invitaciones.jpg" alt="Papelería para eventos"><img src="/qp/copa.jpg" alt="Copa con rodaja de naranja"></div></section>
+<section class="ink"><span class="tag">Tipos de evento</span><h2>¿Qué tienes <em>en mente?</em></h2>
+<details open><summary><span class="meta">01</span>Fiestas y celebraciones</summary><p>Cumpleaños, XV años, graduaciones y cenas. Partimos de tus gustos para diseñar la invitación, preparar las mesas y darle a la fiesta un tema que se sienta tuyo.</p></details>
+<details><summary><span class="meta">02</span>Eventos empresariales</summary><p>De una reunión de equipo a un congreso o un aniversario. Organizamos el espacio, el montaje, los alimentos y los tiempos de cada intervención.</p></details>
+<details><summary><span class="meta">03</span>Activaciones de marca</summary><p>Para un lanzamiento, pensamos en el recorrido de tus invitados. ¿Dónde descubren el producto? ¿Cómo lo prueban? Diseñamos el espacio y las piezas gráficas alrededor de esos momentos.</p></details>
+<details><summary><span class="meta">04</span>Fundaciones y causas sociales</summary><p>Planeamos encuentros de recaudación, convivencias y eventos benéficos. Con tu equipo definimos cómo presentar la causa y en qué momento invitar a participar.</p></details></section>
+<section id="servicios" class="services"><span class="tag">Servicios</span><h2>Todo el evento <em>o solo una parte.</em></h2>
+<div class="cols"><div><h3>Planeación</h3><p>Concepto, presupuesto, selección de proveedores, renta de mobiliario y coordinación del montaje.</p></div><div><h3>Diseño</h3><p>Identidad visual del evento, invitaciones impresas y digitales, ambientación floral y decoración temática.</p></div><div><h3>Experiencias</h3><p>Barra de snacks, mesa de dulces, catering y banquetes. También coordinamos fotografía y video.</p></div></div></section>
+<section id="eventos"><span class="tag">Nuestro trabajo</span><h2>Del montaje <em>a la fiesta.</em></h2><p>Acércate a los detalles de nuestras celebraciones.</p><div class="gallery"><button><img loading="lazy" src="/qp/real-006.jpg" alt="Ambientación floral">Ambientación floral +</button>
+<button><img loading="lazy" src="/qp/real-009.jpg" alt="Detalles temáticos">Detalles temáticos +</button>
+<button><img loading="lazy" src="/qp/real-012.jpg" alt="Barra de snacks">Barra de snacks +</button>
+<button><img loading="lazy" src="/qp/real-015.jpg" alt="Mesa personalizada">Mesa personalizada +</button>
+<button><img loading="lazy" src="/qp/real-018.jpg" alt="Decoración con globos">Decoración con globos +</button>
+<button><img loading="lazy" src="/qp/real-021.jpg" alt="Proceso de montaje">Proceso de montaje +</button>
+<button><img loading="lazy" src="/qp/real-024.jpg" alt="Fondo para fotos">Fondo para fotos +</button>
+<button><img loading="lazy" src="/qp/real-027.jpg" alt="Snacks personalizados">Snacks personalizados +</button>
+</div></section>
+<dialog aria-label="Galería ampliada"><img src="/qp/real-006.jpg" alt=""><div><span></span><button aria-label="Foto anterior">←</button><button aria-label="Foto siguiente">→</button><button aria-label="Cerrar">×</button></div></dialog>
+<section class="steps split"><div><span class="tag">Cómo trabajamos</span><h2>El plan,<br><em>paso a paso.</em></h2></div><ol>
+<li><h3>01　Te escuchamos</h3><p>¿Qué celebras, con quién y cuánto quieres invertir?</p></li>
+<li><h3>02　Diseñamos</h3><p>Te presentamos una propuesta con concepto, servicios y costos para que elijas qué incluir.</p></li>
+<li><h3>03　Coordinamos</h3><p>Acordamos horarios y revisamos con cada proveedor qué necesita para el montaje.</p></li>
+<li><h3>04　Celebramos</h3><p>El día del evento seguimos el programa acordado para que tú puedas estar con tus invitados.</p></li></ol></section>
+<section id="plan" class="split"><div><span class="tag">Contacto y cotizaciones</span><h2>Cuéntanos<br><em>tu plan.</em></h2><p>Si todavía no tienes fecha o lugar, podemos empezar con una idea. Solo necesitamos tu nombre y el tipo de evento.</p></div>
+<form target="_blank" rel="noopener" method="get">
+<label>Tu nombre<input name="nombre" required maxlength="65" autocomplete="given-name" placeholder="Nombre" pattern=".*\S.*"></label>
+<label>Tipo de evento<select required name="evento"><option value="">Elige una opción</option><option>Celebración social</option><option>XV años</option><option>Graduación</option><option>Evento empresarial</option><option>Activación de marca</option><option>Evento con causa</option><option>Otro</option></select></label>
+<label>Fecha tentativa<input type="date" name="fecha"></label><label>Invitados<input type="number" min="1" name="personas" placeholder="Aproximado"></label>
+<label class="wide">Zona o lugar<input name="zona" maxlength="100" placeholder="Ciudad, colonia o recinto"></label>
+<label class="wide">¿Qué necesitas?<textarea rows="3" maxlength="550" name="idea" placeholder="Por ejemplo, una mesa de dulces y decoración para unos XV años."></textarea></label>
+<label class="wide">¿Con quién quieres hablar?<select name="destino"><option value="525543867399">Luis Ángel Morales González</option><option value="525549296453">Aylin Alejandra Morales González</option></select></label>
+<p class="wide">Luis Ángel Morales González, responsable de ¿Qué Plan? y Chile con Branding, utiliza tus datos de identidad, contacto y detalles del evento para responder, cotizar y dar seguimiento. Domicilio para notificaciones: {{domicilio}}. Para limitar el uso o divulgación, escribe al +52 55 4386 7399. <a class="link" href="/privacidad" target="_blank" rel="noopener">Aviso integral ↗</a></p><p class="wide">Al continuar, los datos que escribiste pasarán a WhatsApp para preparar tu mensaje. Podrás revisarlo antes de enviarlo. La consulta no reserva una fecha.</p>
+<button class="wide">Continuar en WhatsApp ↗</button></form></section></div>
+<div class="end"><img src="/qp/logo.png" alt="¿Qué Plan?"><a href="/proyectos/chile-con-branding">@chileconbranding</a><a href="/">Chile con Branding</a><a href="/privacidad">Privacidad</a><a href="/terminos">Términos</a><a href="#inicio">Volver arriba ↑</a></div>
+<script>
+const gallery=[...document.querySelectorAll('.gallery img')],modal=document.querySelector('dialog');let active=0;
+function view(k){active=(k+gallery.length)%gallery.length;const current=gallery[active];modal.querySelector('img').src=current.src;modal.querySelector('img').alt=current.alt;modal.querySelector('span').textContent=current.alt;if(!modal.open)modal.showModal()}
+gallery.forEach((img,k)=>img.parentNode.onclick=()=>view(k));
+const [left,right,closeButton]=modal.querySelectorAll('button');left.onclick=()=>view(active-1);right.onclick=()=>view(active+1);closeButton.onclick=()=>modal.close();
+modal.onkeydown=e=>{if(e.key==='ArrowLeft')left.click();if(e.key==='ArrowRight')right.click()};
+document.querySelector('form').onsubmit=function(e){
+ e.preventDefault();const d=new FormData(this);
+ const msg=['Hola, soy '+d.get('nombre').trim()+'. Me gustaría cotizar un evento con ¿Qué Plan?', 'Evento: '+d.get('evento')];
+ for(const [k,v] of [['fecha','Fecha'],['personas','Invitados'],['zona','Zona'],['idea','Detalles']])if(d.get(k).trim())msg.push(v+': '+d.get(k).trim());
+ window.open('https://wa.me/'+d.get('destino')+'?text='+encodeURIComponent(msg.join('\n')),'_blank','noopener,noreferrer')
+}
+</script>
+</html>
