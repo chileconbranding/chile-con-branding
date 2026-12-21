@@ -1875,3 +1875,199 @@ img[src$="campanas.jpg"]{object-position:center 57%}
 .viewer:has(.trafi-work)>div:first-child{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 .viewer:has(.trafi-work) button{padding:12px 2px;font-size:clamp(12px,1.1vw,16px)}
 @media(max-width:490px){.viewer:has(.trafi-work)>div:first-child{grid-template-columns:1fr 1fr}}
+
+/* Composición de portada para teléfono y tableta */
+@media (max-width: 1050px) {
+  html { scroll-padding-top: 4.5rem; }
+  .navbar {
+    top: 8px;
+    min-height: 0;
+    padding: 4px 6px 4px 14px;
+    gap: clamp(4px, 2vw, 16px);
+  }
+  .navbar__logo-image { width: clamp(100px, 30vw, 146px); }
+  .navbar__menu-button { display: grid; place-items: center; width: 42px; height: 42px; }
+  .navbar__cta { min-height: 38px; padding: 8px 14px; }
+  .hero { padding-block: 4.8rem clamp(26px, 5vw, 52px); }
+  .hero__eyebrow { z-index: 1; }
+  .hero__eyebrow span:last-child { visibility: hidden; }
+  .hero__grid { isolation: isolate; padding-top: 5vw; grid-template-columns: minmax(0, 1fr); }
+  .cover-mobile {
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    max-width: none;
+    width: 118vw;
+    top: -10rem;
+    left: calc(-1 * var(--page-padding));
+    mask-image: linear-gradient(to right, transparent, #0003 32%, black 55%),
+                linear-gradient(to top, transparent, black 8%);
+    mask-composite: intersect;
+  }
+  .hero__kicker { margin-bottom: 1rem; font-size: clamp(10px, 1.3vw, 12px); }
+  .hero__title-mask > span,
+  .hero__title-mask > span.hero__title-serif { font-size: 7.35vw; line-height: 1.05; }
+  .hero__bottom { margin: 3vw 0 0; }
+  .hero__bottom p { max-width: 43vw; margin-bottom: 1.25rem; }
+  .hero__buttons { margin: 0; gap: 10px; flex-direction: row; }
+  .hero__buttons .button, .about__content .button {
+    width: auto;
+    min-height: 46px;
+    padding: 12px 18px;
+  }
+  .study article { min-height: 0; }
+  .study nav { padding-block: 16px; }
+  .study h1 { font-size: clamp(36px, 9vw, 68px); }
+  .front-leaf { padding: clamp(12px, 2vmin, 22px); }
+  .services__list .sample { object-fit: contain; object-position: left; }
+  .service-row { padding-block: 1.1rem; gap: .75rem; }
+  .footer__top { flex-direction: row; align-items: center; }
+  .footer__top > a { width: 46px; }
+  .footer__bottom { gap: .5rem 1rem; }
+}
+
+@media (max-width: 700px) {
+  .cover-mobile {
+    top: 9vw;
+    width: 108vw;
+    left: calc(10vw - var(--page-padding));
+    mask-image: linear-gradient(to right, transparent, #0002 35%, black 52%),
+                linear-gradient(to bottom, transparent, black 14%, black 95%, transparent);
+  }
+  .hero__grid { padding-top: 8vw; }
+  .hero__kicker { font-size: clamp(9px, 2.3vw, 11px); letter-spacing: .09em; }
+  .hero__title-mask > span,
+  .hero__title-mask > span.hero__title-serif { font-size: 9.2vw; }
+  .hero__title { min-height: 56vw; }
+  .hero__bottom { margin-top: 0; }
+  .hero__bottom p { max-width: 40ch; font-size: clamp(16px, 3vw, 18px); line-height: 1.45; }
+  .hero__buttons { display: grid; grid-template-columns: 2fr 3fr; gap: 8px; }
+  .hero__buttons .button {
+    padding: 10px 6px;
+    font-size: clamp(12px, 3.25vw, 15px);
+    letter-spacing: -.015em;
+    gap: 4px;
+  }
+  .hero__buttons svg { width: 15px; }
+  .section { padding-block: clamp(36px, 10vw, 52px); }
+  .section__label { margin-bottom: 24px; }
+  .services__heading, .about__grid { gap: 1.25rem; }
+  .service-row { grid-template-columns: 1.5rem minmax(0, 1fr) auto; }
+  .service-row--active { padding-left: .4rem; }
+  .footer__bottom { display: grid; grid-template-columns: repeat(2, 1fr); }
+  .footer__bottom span { grid-column: 1 / -1; }
+  .footer__bottom a { display: flex; align-items: center; min-height: 44px; }
+  .study article { padding-block: 32px; gap: 20px; }
+  .study h2 { margin-block: 18px; font-size: clamp(25px, 6.8vw, 32px); }
+}
+
+/* Diagnóstico: mantener los controles en su sitio al cambiar de imagen. */
+@media (max-width: 1050px) {
+  .diagnosis {
+    padding-block: clamp(30px, 6vw, 46px);
+    gap: 0;
+    align-items: start;
+    grid-template-areas: "label" "title" "controls" "photo" "copy" "action";
+  }
+  .diagnosis > div, .study article > div:first-child { display: contents; }
+  .diagnosis small { grid-area: label; }
+  .diagnosis h2 {
+    grid-area: title;
+    margin: 10px 0 18px;
+    font-size: clamp(36px, 10.8vw, 58px);
+  }
+  .diagnosis .choices {
+    grid-area: controls;
+    display: grid;
+    grid-template-columns: 1fr 1.08fr 1.1fr .85fr;
+    gap: clamp(4px, 1.3vw, 10px);
+    margin-bottom: 12px;
+  }
+  .choices button, .viewer:has(.trafi-work) button {
+    min-height: 44px;
+    padding: 6px 2px;
+    font-size: clamp(12px, 3.3vw, 15px);
+    line-height: 1.2;
+  }
+  .diagnosis > img {
+    grid-area: photo;
+    display: block;
+    max-height: none;
+    aspect-ratio: 4 / 3;
+  }
+  .answer { grid-area: copy; margin: 18px 0 14px; }
+  .answer h3 { font-size: clamp(25px, 6vw, 34px); }
+  .answer p { margin: 7px 0 0; line-height: 1.45; }
+  .diagnosis .button { grid-area: action; justify-self: start; min-height: 46px; padding: 12px 18px; }
+  .about__content { padding-top: 0; }
+  .about__lead { margin-bottom: 14px; }
+  .about__content .button { margin-top: 16px; }
+  .services__heading, .instagram__heading { gap: 16px; margin-bottom: 22px; }
+  .services__list .mobile-detail {
+    display: grid;
+    gap: 12px;
+    padding: 12px 0;
+    margin: 0;
+    grid-template-areas: "visual" "detail" "consult";
+  }
+  .mobile-detail .sample { grid-area: visual; margin: 0; object-position: center; }
+  .mobile-detail p { grid-area: detail; margin: 0; }
+  .mobile-detail .phone-consult { grid-area: consult; justify-self: start; margin: 0; min-height: 44px; }
+  .process__heading { margin-bottom: 24px; }
+  .process-step { min-height: 0; padding-block: 20px; gap: 12px; }
+  .process-step h3 { margin-bottom: 10px; }
+  .process-step p { line-height: 1.45; }
+
+  /* Fichas: presentar la pieza antes de desarrollar el caso. */
+  .study article {
+    align-items: start;
+    gap: 12px;
+    grid-template-areas: "category" "name" "gallery" "headline" "brief" "work" "visit";
+  }
+  .study article small { grid-area: category; }
+  .study h1 { grid-area: name; margin: 0; }
+  .study h2 { grid-area: headline; margin: 6px 0 0; }
+  .study article > div:first-child p { grid-area: brief; margin: 0; }
+  .study article > div:first-child p + p { grid-area: work; }
+  .study .case-link { grid-area: visit; justify-self: start; }
+  .study .viewer { grid-area: gallery; min-width: 0; }
+  .viewer > img { display: block; margin: 4px auto 12px; max-height: min(55svh, 110vw); }
+  .viewer > p { margin: 0 auto; font-size: 14px; }
+  .viewer .trafi-work { margin-block: 12px; height: auto; }
+  .viewer .trafi-work img { height: auto; max-height: 58svh; }
+  .viewer:has(.trafi-work) > div:first-child { grid-template-columns: 1fr 1.2fr 1fr 1fr; gap: 5px; }
+  .study nav:last-child { gap: 12px; }
+}
+
+@media (min-width: 701px) and (max-width: 1050px) {
+  .diagnosis {
+    grid-template-columns: 1.22fr 1fr;
+    column-gap: 3vw;
+    grid-template-areas: "label label" "title title" "controls controls" "photo copy" "photo action";
+    grid-template-rows: repeat(5, auto);
+  }
+  .diagnosis > img { height: 100%; min-height: 280px; }
+  .answer { align-self: end; margin-top: 0; }
+  .services__list .mobile-detail {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas: "visual detail" "visual consult";
+    column-gap: 24px;
+  }
+  .mobile-detail p { align-self: end; }
+  .mobile-detail .phone-consult { align-self: start; }
+  .about__grid, .services__heading { grid-template-columns: 1fr 1fr; gap: 3vw; }
+  .about .display-title, .services__heading h2 { font-size: 5.9vw; }
+  .study article {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 3vw;
+    grid-template-areas: "category category" "name name" "gallery headline" "gallery brief" "gallery work" "gallery visit";
+    grid-template-rows: auto auto auto auto auto 1fr;
+  }
+  .study .case-link { align-self: start; }
+}
+
+@media (max-width: 359px) {
+  .diagnosis .choices, .viewer:has(.trafi-work) > div:first-child {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

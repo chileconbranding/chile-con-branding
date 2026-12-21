@@ -38,6 +38,27 @@ dialog{background:#151515;color:#fff;border:none;max-width:94vw;padding:14px}dia
 .end{padding:36px var(--space);display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}.end img{width:136px;filter:brightness(0) invert(1)}
 @media(max-width:760px){.bar div a:first-child{display:none}.bar a{font-size:12px}.bar img{width:82px}.bar{gap:8px}.bar div{gap:14px}.page .split,.cols{grid-template-columns:1fr;gap:30px}.gallery{grid-template-columns:1fr 1fr;gap:20px 10px}.gallery button{font-size:13px}.page form{gap:20px 12px}.page details p{margin-left:0}.page .ink h2{margin-bottom:30px}.page .tag{margin-bottom:20px}.end{flex-direction:column;align-items:flex-start}.page form label{font-size:10px}dialog span{font-size:12px}dialog button{width:37px;height:37px}}
 @media(max-width:390px){.page form{grid-template-columns:1fr}.bar img{width:68px}}
+@media(max-width:1050px){
+  .page section{padding-block:clamp(34px,6vw,52px)}
+  .page .tag{margin-bottom:14px}
+  .page .split{gap:22px}
+  .page .ink h2,.page .services h2{margin-bottom:20px}
+  .gallery,.cols{margin-top:22px}
+  .steps li{padding-block:14px}
+}
+@media(max-width:760px){
+  .page .intro{grid-template-areas:"label" "title" "photos" "lead" "text" "brochure";gap:12px}
+  .intro>div:first-child{display:contents}
+  .intro .tag{grid-area:label;margin:0}
+  .intro h2{grid-area:title}
+  .intro .prints{grid-area:photos;width:min(100%,440px);justify-self:center}
+  .page .intro p{grid-area:lead;margin:0;font-size:17px}
+  .page .intro p+p{grid-area:text}
+  .page .intro .link{grid-area:brochure;justify-self:start;display:flex;align-items:center;min-height:44px}
+  .page .cols{gap:16px}
+  .cols div{padding-top:14px}
+  .gallery img{margin-bottom:8px}
+}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 <div class="bar"><a href="#inicio"><img src="/qp/logo.png" alt="¿Qué Plan? Inicio"></a><div><a href="#estudio">Estudio</a><a href="#servicios">Servicios</a><a href="#eventos">Galería</a></div><a href="#plan">Cotizar ↘</a></div>
