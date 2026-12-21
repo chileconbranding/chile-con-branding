@@ -106,16 +106,12 @@ export default function Services({ choose }: { choose: (id: number) => void }) {
       <div className="services__heading">
         <Reveal>
           <h2>
-            LE PONEMOS
-            <br />
-            <span>chile</span> A LAS IDEAS.
-          </h2>
+            Servicios <span>creativos.</span></h2>
         </Reveal>
 
         <Reveal delay={0.1}>
           <p>
-            Estrategia y diseño trabajando juntos para que tu marca tenga una
-            personalidad propia.
+            Elige un servicio para ver qué incluye y pedir una cotización.
           </p>
         </Reveal>
       </div>
@@ -166,7 +162,7 @@ export default function Services({ choose }: { choose: (id: number) => void }) {
                     {index === 8
                       ? "Conoce ¿Qué Plan?"
                       : "Cotizar " + service.title}{" "}
-                    ↗
+                    <ArrowUpRight size={16} style={{display:"inline",verticalAlign:"middle"}} aria-hidden="true"/>
                   </a>
                 </div>
               )}
@@ -198,7 +194,7 @@ export default function Services({ choose }: { choose: (id: number) => void }) {
             {activeService === 8
               ? "Conoce ¿Qué Plan?"
               : "Consultar este servicio"}{" "}
-            ↗
+            <ArrowUpRight size={16} style={{display:"inline",verticalAlign:"middle"}} aria-hidden="true"/>
           </a>
         </motion.div>
       </div>

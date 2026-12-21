@@ -1,5 +1,5 @@
+import {ArrowUpRight} from "lucide-react";
 import { ArrowUp } from "lucide-react";
-
 
 export default function Footer() {
   return (
@@ -7,7 +7,7 @@ export default function Footer() {
       <div className="footer__top">
         <div>
           <span>CHILE CON BRANDING</span>
-          <small>Creative studio · México</small>
+          <small>Estudio creativo · CDMX</small>
         </div>
 
         <a href="#inicio" aria-label="Volver al inicio">
@@ -15,4 +15,21 @@ export default function Footer() {
         </a>
       </div>
 
-      <div className="footer__bottom"><span>© Chile con Branding</span><a href="/proyectos/que-plan">¿Qué Plan?</a><a href="/privacidad">Aviso de privacidad</a><a href="/terminos">Términos de uso</a><a href="/CCB_brochure.pdf" target="_blank" rel="noreferrer">Brochure ↗</a></div></footer>)}
+      <div className="sign22">
+        <p>
+          Hecho en México. Con estrategia y <em>un poquito de chile.</em>
+        </p>
+        <small>EDICIÓN 01 / 2026</small>
+      </div>
+      <div className="footer__bottom">
+        <span>© Chile con Branding</span>
+        <a href="/proyectos/que-plan">¿Qué Plan?</a>
+        <a href="/privacidad">Aviso de privacidad</a>
+        <a href="/terminos">Términos de uso</a>
+        <a href="/CCB_brochure.pdf" target="_blank" rel="noreferrer">
+          Brochure <ArrowUpRight size={16} style={{display:"inline",verticalAlign:"middle"}} aria-hidden="true"/>
+        </a>
+      </div>
+    </footer>
+  );
+}

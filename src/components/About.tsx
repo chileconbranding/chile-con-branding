@@ -1,39 +1,9 @@
-import Reveal from "./Reveal";
-
-export default function About() {
-  return (
-    <section id="nosotros" className="section about">
-      <div className="section__label">
-        <span>02</span>
-        <span>Sobre nosotros</span>
-      </div>
-
-      <div className="about__grid">
-        <Reveal>
-          <h2 className="display-title">
-            NO HACEMOS
-            <br />
-            MARCAS
-            <br />
-            <span>aburridas.</span>
-          </h2>
-        </Reveal>
-
-        <div className="about__content">
-          <Reveal delay={0.1}>
-            <p className="about__lead">
-              Chile con Branding es un estudio creativo para marcas que quieren
-              verse bien, hablar claro y tener algo importante que decir.
-            </p>
-          </Reveal>
-
-          <Reveal delay={0.2}>
-            <p>
-              No diseñamos por diseñar. Encontramos la idea detrás de cada
-              negocio y la convertimos en una identidad, una estrategia y una
-              experiencia que la gente pueda reconocer.
-            </p>
-          </Reveal>
-
-          <Reveal delay={0.3}>
-            <a href="/CCB_brochure.pdf" className="button button--dark" target="_blank" rel="noreferrer">Ver brochure ↗</a></Reveal></div></div></section>)}
+import {ArrowUpRight} from "lucide-react";
+export default function About(){
+ return <section className="section studio2" id="nosotros">
+ <div className="section__label"><span>02</span> Sobre nosotros</div>
+ <div className="studioSpread"><h2>NO HACEMOS<br/>MARCAS<br/><em>aburridas.</em></h2>
+ <div><p>Somos Chile con Branding, un estudio creativo de Ciudad de México. Encontramos lo que hace distinto a tu negocio y lo llevamos del empaque a la pantalla.</p>
+ <a className="under" href="/CCB_brochure.pdf" target="_blank" rel="noreferrer">Ver brochure <ArrowUpRight size={16} style={{display:"inline",verticalAlign:"middle"}} aria-hidden="true"/></a></div></div>
+ </section>
+}

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "./editorial.css";
 export const metadata: Metadata = {
   metadataBase: new URL("https://chileconbranding.com"),
   title: {
@@ -18,6 +19,7 @@ export const metadata: Metadata = {
     "México",
   ],
   openGraph: {
+    images: ["/hero/01-blazer.webp"],
     title: "Chile con Branding",
     description:
       "Branding, contenido y estrategia para marcas que quieren dejar huella.",

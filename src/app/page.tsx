@@ -1,4 +1,6 @@
 "use client";
+import {ArrowUpRight} from "lucide-react";
+import { track } from "../components/events";
 import FirstScroll from "../components/FirstScroll";
 import { useState, useEffect } from "react";
 import Diagnosis from "../components/Diagnosis";
@@ -22,6 +24,12 @@ export default function Home() {
     setGoal(objective);
   }
   useEffect(() => {
+    function capture(e: MouseEvent) {
+      const a = e.target instanceof Element ? e.target.closest("a") : null;
+      if (a?.hostname === "wa.me")
+        track("whatsapp_click", a.closest("section")?.id || "cierre");
+    }
+    document.addEventListener("click", capture);
     const requested = new URLSearchParams(location.search).get("servicio");
     if (requested && /^[0-9]$/.test(requested)) setService(Number(requested));
     if (location.hash)
@@ -30,6 +38,7 @@ export default function Home() {
           .getElementById(location.hash.slice(1))
           ?.scrollIntoView({ behavior: "instant" }),
       );
+    return () => document.removeEventListener("click", capture);
   }, []);
   return (
     <>
@@ -50,6 +59,21 @@ export default function Home() {
         <Contact service={service} goal={goal} choose={choose} />
       </main>
 
+      <section className="hotline">
+        <h2>
+          TENEMOS
+          <br />
+          <em>que hablar.</em>
+        </h2>
+        <a
+          className="button"
+          href="https://wa.me/525543867399?text=Hola%2C%20quiero%20platicar%20sobre%20mi%20marca."
+          target="_blank"
+          rel="noreferrer"
+        >
+          Iniciar conversación <ArrowUpRight size={16} style={{display:"inline",verticalAlign:"middle"}} aria-hidden="true"/>
+        </a>
+      </section>
       <Footer />
     </>
   );

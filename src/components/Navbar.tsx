@@ -28,8 +28,8 @@ export default function Navbar() {
     updateNavbar();
     window.addEventListener("scroll", updateNavbar);
 
-    return () => window.removeEventListener("keydown", escape);
-    window.removeEventListener("scroll", updateNavbar);
+    return () => { window.removeEventListener("keydown", escape);
+    window.removeEventListener("scroll", updateNavbar); };
   }, []);
 
   useEffect(() => {

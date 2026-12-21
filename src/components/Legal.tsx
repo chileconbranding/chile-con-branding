@@ -1,3 +1,4 @@
+import {ArrowUpRight} from "lucide-react";
 import datos from "../privacidad.json";
 const { responsable, domicilioNotificaciones: domicilio } = datos;
 function Titular() {
@@ -21,15 +22,14 @@ export function AvisoBreve() {
     <div className="notice">
       <strong>Privacidad</strong>
       <p>
-        <Titular /> Usamos tu nombre, marca, contacto, servicio, objetivo,
-        presupuesto, fecha y mensaje para responder, cotizar y dar seguimiento.
+        {responsable}, de Chile con Branding, usa tus datos para responder, cotizar y dar seguimiento.
         Puedes limitar el uso o divulgación de tus datos por{" "}
         <a href="https://wa.me/525543867399" target="_blank" rel="noreferrer">
           WhatsApp
         </a>
         .{" "}
         <a href="/privacidad" target="_blank" rel="noreferrer">
-          Leer aviso integral ↗
+          Leer aviso integral <ArrowUpRight size={16} style={{display:"inline",verticalAlign:"middle"}} aria-hidden="true"/>
         </a>
       </p>
     </div>
@@ -121,7 +121,7 @@ export function Privacy() {
         suprimimos según corresponda. Publicaremos aquí los cambios y su fecha.
         Solicitaremos tu consentimiento si una nueva finalidad lo requiere.
       </p>
-      <a href="/terminos">Términos de uso ↗</a>
+      <a href="/terminos">Términos de uso <ArrowUpRight size={16} style={{display:"inline",verticalAlign:"middle"}} aria-hidden="true"/></a>
     </main>
   );
 }
@@ -155,7 +155,7 @@ export function Terms() {
         Para discutir un proyecto o solicitar una corrección,{" "}
         <a href="/#contacto">contacta al estudio</a>.
       </p>
-      <a href="/privacidad">Aviso de privacidad ↗</a>
+      <a href="/privacidad">Aviso de privacidad <ArrowUpRight size={16} style={{display:"inline",verticalAlign:"middle"}} aria-hidden="true"/></a>
     </main>
   );
 }

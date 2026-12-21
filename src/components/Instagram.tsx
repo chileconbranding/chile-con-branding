@@ -22,15 +22,15 @@ export default function Instagram() {
     <section className="section instagram">
       <div className="section__label">
         <span>05</span>
-        <span>Desde el estudio</span>
+        <span>Instagram</span>
       </div>
 
       <div className="instagram__heading">
         <Reveal>
           <h2 className="display-title">
-            LO QUE
+            ARCHIVO
             <br />
-            <span>COCINAMOS.</span>
+            <span>del estudio.</span>
           </h2>
         </Reveal>
 
@@ -40,14 +40,14 @@ export default function Instagram() {
 
             className="button button--ghost"
           >
-            Ver la campaña
+            Ver campaña
             <ArrowUpRight size={17} />
           </a>
         </Reveal>
       </div>
 
       <div className="instagram__grid">
-        {posts.map((post, index) => (
+        {posts.slice(0,3).map((post, index) => (
           <Reveal key={post} delay={index * 0.04}>
             <button
               className="post"
@@ -61,6 +61,7 @@ export default function Instagram() {
           </Reveal>
         ))}
       </div>
+      <button className="under" onClick={()=>{set(0);dialog.current?.showModal()}}>Explorar las seis piezas <ArrowUpRight size={16} style={{display:"inline",verticalAlign:"middle"}} aria-hidden="true"/></button>
       <dialog
         className="post-dialog"
         ref={dialog}

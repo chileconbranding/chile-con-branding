@@ -68,7 +68,8 @@ export function Portfolio() {
   return (
     <section className="section folio" id="proyectos">
       <div className="section__label">
-        <span>01</span>Trabajo para clientes
+        <span>01</span>Trabajo para clientes{" "}
+        <i className="register" aria-hidden="true" />
       </div>
       <a className="client-feature mark-0" href="/proyectos/traficargo">
         <img
@@ -77,19 +78,30 @@ export function Portfolio() {
           alt="Simulación de la web de Traficargo en computadora y celular"
         />
         <div className="client-copy">
-          <small>Cliente · Logística internacional</small>
+          <div className="samples">
+            <img
+              loading="lazy"
+              src="/trafi-linkedin.webp"
+              alt="Carga consolidada en LinkedIn"
+            />
+            <img
+              loading="lazy"
+              src="/trafi-seguro.webp"
+              alt="Campaña de seguro"
+            />
+          </div>
+          <small>Marketing integral</small>
           <h2>
             Traficargo
             <br />
             <em>Internacional</em>
           </h2>
           <p>
-            Traficargo confía en nosotros para su marketing integral. Trabajamos
-            desde la estrategia y la prospección hasta las campañas, el
-            contenido y la experiencia digital.
+            Con Traficargo conectamos la prospección y las campañas de carga y
+            seguros con una web que permite cotizar en español e inglés.
           </p>
           <span>
-            Conoce el trabajo <ArrowUpRight size={19} />
+            Ver campañas y sitio web <ArrowUpRight size={19} />
           </span>
         </div>
       </a>
@@ -124,13 +136,21 @@ export function CasePage({ index }: { index: number }) {
       </nav>
       <article>
         <div>
-          <small>{c.category}</small>
+          <small>
+            Proyecto 0{index + 1} · {c.category}
+          </small>
           <h1>{c.name}</h1>
           <h2>{c.title}</h2>
           <p>{c.brief}</p>
           <p>{c.work}</p>
+          {index === 0 && (
+            <p className="delivery">
+              Trabajo publicado en esta ficha · 2 piezas de campaña y 2
+              versiones del sitio, en español e inglés.
+            </p>
+          )}
           <a className="case-link" href={c.link}>
-            {c.action} ↗
+            {c.action} <ArrowUpRight size={16} style={{display:"inline",verticalAlign:"middle"}} aria-hidden="true"/>
           </a>
         </div>
         <div className="viewer">
@@ -152,8 +172,8 @@ export function CasePage({ index }: { index: number }) {
                 <img
                   src={
                     [
-                      "/trafi-linkedin.png",
-                      "/trafi-seguro.png",
+                      "/trafi-linkedin.webp",
+                      "/trafi-seguro.webp",
                       "/trafi0.jpg",
                       "/trafi1.jpg",
                     ][slide]
@@ -224,7 +244,7 @@ export function CasePage({ index }: { index: number }) {
           {index === 0
             ? "Cotizar marketing integral"
             : "Cotizar un proyecto similar"}{" "}
-          ↗
+          <ArrowUpRight size={16} style={{display:"inline",verticalAlign:"middle"}} aria-hidden="true"/>
         </a>
         <a href={"/proyectos/" + other.slug}>
           {index === 2 ? "Cliente" : "Marca propia"} · {other.name} →

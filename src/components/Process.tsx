@@ -1,62 +1,21 @@
-import Reveal from "./Reveal";
-
-const steps = [
-  {
-    number: "01",
-    title: "Escuchamos",
-    text: "Conocemos tu negocio, tus objetivos, tu público y el problema real que debemos resolver.",
-  },
-  {
-    number: "02",
-    title: "Encontramos la idea",
-    text: "Definimos el concepto, la personalidad y la dirección estratégica que hará distinta a tu marca.",
-  },
-  {
-    number: "03",
-    title: "Diseñamos",
-    text: "Convertimos la estrategia en identidad, mensajes, contenido y experiencias visuales coherentes.",
-  },
-  {
-    number: "04",
-    title: "Lanzamos",
-    text: "Llevamos la marca al mundo y construimos una presencia capaz de crecer sin perder su esencia.",
-  },
+"use client";
+import {useState} from "react";
+import {ArrowRight,ArrowLeft} from "lucide-react";
+const steps=[
+ ["Escuchar","¿Qué quieres que haga tu cliente? Revisamos tu oferta y detectamos dónde se frena la decisión.","Brief y objetivos","brief"],
+ ["Enfocar","Elegimos a quién hablarle, qué promesa hacer y cómo expresarla con una voz propia.","Concepto y dirección de arte","focus"],
+ ["Diseñar","Probamos cómo vive la idea en una pantalla, una pieza impresa o una campaña.","Diseños y prototipos","shape"],
+ ["Lanzar","Publicamos, medimos las consultas y ajustamos los mensajes según las respuestas.","Plan de lanzamiento y reporte","launch"]
 ];
-
-export default function Process() {
-  return (
-    <section id="proceso" className="section process">
-      <div className="section__label">
-        <span>04</span>
-        <span>Nuestro proceso</span>
-      </div>
-
-      <div className="process__heading">
-        <Reveal>
-          <h2 className="display-title">
-            ¿CÓMO LE PONEMOS
-            <br />
-            <span>CHILE</span> A TU MARCA?
-          </h2>
-        </Reveal>
-      </div>
-
-      <div className="process__steps">
-        {steps.map((step, index) => (
-          <Reveal key={step.number} delay={index * 0.06}>
-            <article className="process-step">
-              <span className="process-step__number">{step.number}</span>
-
-              <div>
-                <h3>{step.title}</h3>
-                <p>{step.text}</p>
-              </div>
-
-              <span className="process-step__mark">✦</span>
-            </article>
-          </Reveal>
-        ))}
-      </div>
-    </section>
-  );
+export default function Process(){
+ const [i,set]=useState(0);
+ const [title,desc,file,code]=steps[i];
+ return <section className="section method" id="proceso">
+ <div className="section__label"><span>04</span> Nuestro proceso</div>
+ <div className="method-grid"><h2>Del brief al<br/><em>lanzamiento.</em></h2>
+ <div className="proof" aria-live="polite"><article key={i}>
+ <div className={"glyph "+code} aria-hidden="true"><i/><i/><i/><i/></div>
+ <small>FASE 0{i+1} / 04</small><h3>{title}</h3><p>{desc}</p><strong>{file}</strong>
+ </article><div className="arrows"><button aria-label="Etapa anterior" onClick={()=>set((i+3)%4)}><ArrowLeft/></button><button aria-label="Etapa siguiente" onClick={()=>set((i+1)%4)}><ArrowRight/></button></div></div></div>
+ </section>
 }

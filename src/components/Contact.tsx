@@ -1,6 +1,7 @@
 "use client";
 
 import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { track } from "./events";
 import { FormEvent } from "react";
 import { AvisoBreve } from "./Legal";
 import Reveal from "./Reveal";
@@ -31,6 +32,7 @@ export default function Contact({
     ]
       .filter(Boolean)
       .join(String.fromCharCode(10));
+    track("whatsapp_click", "cotizacion");
     window.location.assign(
       "https://wa.me/" +
         data.get("person") +
@@ -49,39 +51,33 @@ export default function Contact({
         <div className="contact__intro">
           <Reveal>
             <h2>
-              ¿TU MARCA
+              ¿Qué tienes
               <br />
-              NECESITA
-              <br />
-              <span>MÁS CHILE?</span>
+              <span>en mente?</span>
             </h2>
           </Reveal>
 
           <Reveal delay={0.1}>
-            <p>
-              Cuéntanos qué estás construyendo. Nosotros te ayudamos a darle
-              estrategia, identidad y sabor.
-            </p>
+            <p>Elige cómo empezar.</p>
           </Reveal>
 
           <Reveal delay={0.2}>
             <div className="contact__links">
-              <a href="https://wa.me/525543867399">Luis Ángel · WhatsApp ↗</a>
-
-              <a href="/proyectos/chile-con-branding">
-                Nuestro Instagram
-                <ArrowUpRight size={18} />
+              <a href="https://wa.me/525543867399">
+                Hablar por WhatsApp <ArrowUpRight size={18} />
               </a>
-
-              <a href="https://wa.me/525549296453">
-                Aylin Alejandra · WhatsApp ↗
+              <a href="#diagnostico">
+                Hacer el diagnóstico <ArrowUpRight size={18} />
+              </a>
+              <a href="#cotiza">
+                Pedir cotización <ArrowRight size={18} />
               </a>
             </div>
           </Reveal>
         </div>
 
         <Reveal className="contact__form-wrapper" delay={0.15}>
-          <form className="contact-form" onSubmit={handleSubmit}>
+          <form id="cotiza" className="contact-form" onSubmit={handleSubmit}>
             {goal && <strong>Objetivo seleccionado · {goal}</strong>}
             <div className="contact-form__row">
               <label>
@@ -97,58 +93,21 @@ export default function Contact({
               </label>
 
               <label>
-                <span>Marca</span>
-                <input
-                  type="text"
-                  name="brand"
-                  maxLength={100}
-                  placeholder="Nombre de tu marca"
-                />
-              </label>
-            </div>
-
-            <label>
-              <span>Correo electrónico (opcional)</span>
-              <input type="email" name="email" placeholder="hola@tumarca.com" />
-            </label>
-
-            <label>
-              <span>¿Qué necesitas?</span>
-              <select
-                name="service"
-                required
-                value={options[service]?.title || ""}
-                onChange={(e) =>
-                  choose(options.findIndex((v) => v.title === e.target.value))
-                }
-              >
-                <option value="" disabled>
-                  Selecciona un servicio
-                </option>
-                {options.map((v) => (
-                  <option key={v.title}>{v.title}</option>
-                ))}
-              </select>
-            </label>
-            <div className="contact-form__row">
-              <label>
-                <span>Presupuesto en MXN</span>
-                <select name="budget">
-                  <option value="">Por definir</option>
-                  <option>Menos de $5,000</option>
-                  <option>$5,000 a $10,000</option>
-                  <option>$10,001 a $25,000</option>
-                  <option>Más de $25,000</option>
-                </select>
-              </label>
-              <label>
-                <span>¿Cuándo empezamos?</span>
-                <select name="start">
-                  <option value="">Por definir</option>
-                  <option>Lo antes posible</option>
-                  <option>Este mes</option>
-                  <option>El próximo mes</option>
-                  <option>En los próximos 3 meses</option>
+                <span>¿Qué necesitas?</span>
+                <select
+                  name="service"
+                  required
+                  value={options[service]?.title || ""}
+                  onChange={(e) =>
+                    choose(options.findIndex((v) => v.title === e.target.value))
+                  }
+                >
+                  <option value="" disabled>
+                    Selecciona un servicio
+                  </option>
+                  {options.map((v) => (
+                    <option key={v.title}>{v.title}</option>
+                  ))}
                 </select>
               </label>
             </div>
@@ -164,20 +123,64 @@ export default function Contact({
               </select>
             </label>
 
-            <label>
-              <span>Cuéntanos sobre el proyecto (opcional)</span>
-              <textarea
-                name="message"
-                placeholder="La idea, el problema y lo que te gustaría lograr..."
-                rows={3}
-                maxLength={500}
-              />
-            </label>
+            <details className="extra">
+              <summary>Agregar detalles opcionales</summary>
+              <div className="contact-form__row">
+                <label>
+                  <span>Marca</span>
+                  <input
+                    type="text"
+                    name="brand"
+                    maxLength={100}
+                    placeholder="Nombre de tu marca"
+                  />
+                </label>
+              </div>
 
+              <label>
+                <span>Correo electrónico (opcional)</span>
+                <input
+                  type="email"
+                  name="email"
+                  placeholder="hola@tumarca.com"
+                />
+              </label>
+
+              <div className="contact-form__row">
+                <label>
+                  <span>Presupuesto en MXN</span>
+                  <select name="budget">
+                    <option value="">Por definir</option>
+                    <option>Menos de $5,000</option>
+                    <option>$5,000 a $10,000</option>
+                    <option>$10,001 a $25,000</option>
+                    <option>Más de $25,000</option>
+                  </select>
+                </label>
+                <label>
+                  <span>¿Cuándo empezamos?</span>
+                  <select name="start">
+                    <option value="">Por definir</option>
+                    <option>Lo antes posible</option>
+                    <option>Este mes</option>
+                    <option>El próximo mes</option>
+                    <option>En los próximos 3 meses</option>
+                  </select>
+                </label>
+              </div>
+              <label>
+                <span>Cuéntanos sobre el proyecto (opcional)</span>
+                <textarea
+                  name="message"
+                  placeholder="La idea, el problema y lo que te gustaría lograr..."
+                  rows={3}
+                  maxLength={500}
+                />
+              </label>
+            </details>
             <AvisoBreve />
             <p>
-              Al continuar, los datos del formulario pasan a WhatsApp para
-              preparar el mensaje. Tú decides si lo envías.
+              WhatsApp abrirá el mensaje para que lo revises antes de enviarlo.
             </p>
             <button type="submit" className="button button--dark">
               Continuar en WhatsApp

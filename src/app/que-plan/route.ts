@@ -14,7 +14,7 @@ export async function GET() {
   return new Response(
     page.replace(
       "{{domicilio}}",
-      () => address || "pendiente de confirmar (versión previa)",
+      () => address ? "Domicilio para notificaciones: " + address + "." : "",
     ),
     { headers: { "Content-Type": "text/html; charset=utf-8" } },
   );
