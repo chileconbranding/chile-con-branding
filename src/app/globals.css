@@ -2102,8 +2102,17 @@ img[src$="campanas.jpg"]{object-position:center 57%}
   .study article small { grid-area: category; }
   .study h1 { grid-area: name; margin: 0; }
   .study h2 { grid-area: headline; margin: 6px 0 0; }
-  .study article > div:first-child p { grid-area: brief; margin: 0; }
-  .study article > div:first-child p + p { grid-area: work; }
+  .study article > div:first-child > p { grid-area: brief; margin: 0; }
+  .study article .case-work { grid-area: work; min-width: 0; }
+  .study article .case-work > p { margin: 0; }
+  .study article .case-work > .delivery {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid #cedee1;
+    color: #34535b;
+    font-size: .9rem;
+    line-height: 1.5;
+  }
   .study .case-link { grid-area: visit; justify-self: start; }
   .study .viewer { grid-area: gallery; min-width: 0; }
   .viewer > img { display: block; margin: 4px auto 12px; max-height: min(55svh, 110vw); }

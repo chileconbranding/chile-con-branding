@@ -142,13 +142,15 @@ export function CasePage({ index }: { index: number }) {
           <h1>{c.name}</h1>
           <h2>{c.title}</h2>
           <p>{c.brief}</p>
-          <p>{c.work}</p>
-          {index === 0 && (
-            <p className="delivery">
-              Trabajo publicado en esta ficha · 2 piezas de campaña y 2
-              versiones del sitio, en español e inglés.
-            </p>
-          )}
+          <div className="case-work">
+            <p>{c.work}</p>
+            {index === 0 && (
+              <p className="delivery">
+                Trabajo publicado en esta ficha · 2 piezas de campaña y 2
+                versiones del sitio, en español e inglés.
+              </p>
+            )}
+          </div>
           <a className="case-link" href={c.link}>
             {c.action} <ArrowUpRight size={16} style={{display:"inline",verticalAlign:"middle"}} aria-hidden="true"/>
           </a>
